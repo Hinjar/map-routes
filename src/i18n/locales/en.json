@@ -1,0 +1,104 @@
+{
+  "tabs": {
+    "map": "Map",
+    "routes": "Routes",
+    "journeys": "Journeys",
+    "categories": "Categories"
+  },
+  "map": {
+    "title": "Map",
+    "noRoutes": "No routes"
+  },
+  "routes": {
+    "title": "My Routes",
+    "create": "Create Route",
+    "edit": "Edit Route",
+    "details": "Route Details",
+    "empty": "No routes",
+    "emptySubtext": "Create your first route",
+    "points": "points",
+    "point": "point",
+    "points_2_4": "points",
+    "distance": "Distance",
+    "duration": "Duration",
+    "startRecording": "Start Recording",
+    "stopRecording": "Stop Recording",
+    "recording": "Recording..."
+  },
+  "points": {
+    "title": "Points",
+    "create": "Add Point",
+    "edit": "Edit Point",
+    "details": "Point Details",
+    "name": "Point Name",
+    "address": "Address",
+    "description": "Description",
+    "coordinates": "Coordinates",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "photos": "Photos",
+    "addPhoto": "Add Photo",
+    "mainPhoto": "Main Photo",
+    "setAsMain": "Set as Main"
+  },
+  "journeys": {
+    "title": "My Journeys",
+    "create": "Create Journey",
+    "edit": "Edit Journey",
+    "details": "Journey Details",
+    "empty": "No journeys",
+    "emptySubtext": "Create your first journey",
+    "routes": "routes",
+    "selectRoutes": "Select Routes"
+  },
+  "categories": {
+    "title": "Categories",
+    "create": "Create Category",
+    "edit": "Edit Category",
+    "details": "Category Details",
+    "empty": "No categories",
+    "emptySubtext": "Create your first category",
+    "color": "Color"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "update": "Update",
+    "back": "Back",
+    "name": "Name",
+    "description": "Description",
+    "date": "Date",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "required": "required",
+    "optional": "optional",
+    "saving": "Saving...",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success"
+  },
+  "errors": {
+    "nameRequired": "Please enter a name",
+    "addressRequired": "Please enter an address",
+    "saveFailed": "Failed to save",
+    "deleteFailed": "Failed to delete",
+    "loadFailed": "Failed to load data",
+    "photoLoadFailed": "Failed to load photo",
+    "locationPermissionDenied": "Location permission denied",
+    "locationError": "Location error"
+  },
+  "transport": {
+    "walk": "Walk",
+    "car": "Car",
+    "train": "Train",
+    "plane": "Plane",
+    "bus": "Bus",
+    "bike": "Bike",
+    "ship": "Ship"
+  }
+}
+
+

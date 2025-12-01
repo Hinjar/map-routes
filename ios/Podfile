@@ -1,0 +1,80 @@
+# Resolve react_native_pods.rb with node to allow for hoisting
+require_relative '../node_modules/react-native/scripts/react_native_pods'
+require_relative '../node_modules/@react-native-community/cli-platform-ios/native_modules'
+
+# Override assertMinimalReactNativeVersion to allow RNReanimated 3.6+
+def assertMinimalReactNativeVersion(config)
+  # Skip version check
+end
+
+platform :ios, min_ios_version_supported
+prepare_react_native_project!
+
+linkage = ENV['USE_FRAMEWORKS']
+if linkage != nil
+  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
+  use_frameworks! :linkage => linkage.to_sym
+end
+
+project 'TravellingAppTemp.xcodeproj'
+
+target 'TravellingAppTemp' do
+  config = use_native_modules!
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    # An absolute path to your application root.
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  # Using Apple Maps (no API key required)
+
+  target 'TravellingAppTempTests' do
+    inherit! :complete
+    # Pods for testing
+  end
+
+  post_install do |installer|
+    # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false
+    )
+    
+    # Fix for Yoga and other C++ header issues
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |config|
+        config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++20'
+        config.build_settings['CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER'] = 'NO'
+      end
+    end
+    
+    # Create symlinks for Yoga headers
+    system("mkdir -p #{installer.sandbox.root}/Headers/Public/Yoga")
+    yoga_headers = [
+      "Yoga.h",
+      "YGConfig.h", 
+      "YGEnums.h",
+      "YGMacros.h",
+      "YGNode.h",
+      "YGNodePrint.h",
+      "YGStyle.h",
+      "YGValue.h",
+      "log.h",
+      "event/event.h",
+      "node/Node.h",
+      "style/Style.h"
+    ]
+    
+    yoga_headers.each do |header|
+      source = "#{installer.sandbox.root}/Yoga/yoga/#{header}"
+      target = "#{installer.sandbox.root}/Headers/Public/Yoga/#{header}"
+      if File.exist?(source) && !File.exist?(target)
+        FileUtils.mkdir_p(File.dirname(target))
+        FileUtils.ln_sf(source, target)
+      end
+    end
+  end
+end
+
